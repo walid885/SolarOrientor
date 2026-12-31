@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   formatHorizon,
   genericClimate,
@@ -260,6 +260,11 @@ function MonthRow(props: { name: string; ghi: number; t: number; onGhi: (v: numb
 function HorizonCard({ horizon, onChange }: { horizon: HorizonPoint[]; onChange: (h: HorizonPoint[]) => void }) {
   const [text, setText] = useState(formatHorizon(horizon));
   const [err, setErr] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
+  // Points can also arrive from the phone's skyline capture: refresh unless the user is typing.
+  useEffect(() => {
+    if (!editing) setText(formatHorizon(horizon));
+  }, [horizon, editing]);
   const apply = () => {
     try {
       const h = parseHorizon(text);
@@ -281,7 +286,11 @@ function HorizonCard({ horizon, onChange }: { horizon: HorizonPoint[]; onChange:
         value={text}
         placeholder="e.g. 100:0, 120:25, 150:25, 160:0"
         onChange={(e) => setText(e.target.value)}
-        onBlur={apply}
+        onFocus={() => setEditing(true)}
+        onBlur={() => {
+          setEditing(false);
+          apply();
+        }}
         aria-label="Horizon profile"
       />
       {err ? <div className="error">{err}</div> : <div className="sub">{horizon.length} skyline points · see the sun-path chart.</div>}

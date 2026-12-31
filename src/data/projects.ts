@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core';
+import { Geolocation } from '@capacitor/geolocation';
 import {
   DEFAULT_CONSTRAINTS,
   DEFAULT_SYSTEM,
@@ -80,8 +82,11 @@ export async function fetchNasaClimate(loc: Location, signal?: AbortSignal): Pro
   };
 }
 
+export const isNativeApp = () => Capacitor.isNativePlatform();
+
 /** Read the device position from GPS. Works without internet on phones (GPS receiver). */
-export function readGps(): Promise<Location & { accuracy: number }> {
+export async function readGps(): Promise<Location & { accuracy: number }> {
+  if (isNativeApp()) return readNativeGps();
   return new Promise((resolve, reject) => {
     if (!('geolocation' in navigator)) return reject(new Error('This device has no geolocation support.'));
     navigator.geolocation.getCurrentPosition(
@@ -105,4 +110,27 @@ export function readGps(): Promise<Location & { accuracy: number }> {
       { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 },
     );
   });
+}
+
+/** Android/iOS: native GPS through Capacitor, with the runtime permission prompt. */
+async function readNativeGps(): Promise<Location & { accuracy: number }> {
+  let perm = await Geolocation.checkPermissions();
+  if (perm.location !== 'granted') perm = await Geolocation.requestPermissions({ permissions: ['location'] });
+  if (perm.location !== 'granted') throw new Error('Location permission denied. Allow it in Android settings or type the coordinates.');
+  try {
+    const p = await Geolocation.getCurrentPosition({ enableHighAccuracy: true, timeout: 60000, maximumAge: 0 });
+    return {
+      latitude: p.coords.latitude,
+      longitude: p.coords.longitude,
+      altitude: p.coords.altitude ?? undefined,
+      accuracy: p.coords.accuracy,
+    };
+  } catch (e) {
+    const msg = (e as Error).message || '';
+    throw new Error(
+      /disabled|location services/i.test(msg)
+        ? 'Location is turned off. Enable it in the quick settings, then try again.'
+        : 'No GPS fix yet — stand in open sky and try again (first fix can take a minute offline).',
+    );
+  }
 }

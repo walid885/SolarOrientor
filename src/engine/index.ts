@@ -10,3 +10,5 @@ export * from './horizon';
 export * from './sky';
 export * from './simulate';
 export * from './optimize';
+export * from './deviceOrientation';
+export * from './magnetic';

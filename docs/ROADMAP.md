@@ -14,7 +14,12 @@ Next improvements:
 - [ ] PDF report for the customer.
 - [ ] French and Arabic translations (i18n). Arabic needs right-to-left layout.
 
-## Phase 2: Mobile app
+## Phase 2: Mobile app (proof of concept in progress)
+
+POC done: Capacitor Android project, native GPS, phone-as-inclinometer/compass with WMM2025
+declination, and skyline capture by sighting. Still to do: build and test on real devices
+(sensor accuracy near metal frames), app icon and splash, release signing, IndexedDB storage,
+and camera-assisted skyline capture.
 
 Wrap the same web app with **Capacitor**, so one codebase serves Android and iOS and the engine
 is reused unchanged.

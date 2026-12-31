@@ -21,6 +21,11 @@ visit the app is cached (PWA) and can be installed to the home screen / desktop.
   - an imported file (NASA POWER JSON, or CSV with 12 monthly GHI [+ temperature] rows),
   - values typed by hand.
 - **Comparison** with flat, vertical, single-axis and dual-axis trackers.
+- **Measure with the phone** (phone browser and Android app):
+  - *Panel*: lay the phone screen-up on a module to read its live tilt and **true** azimuth, with
+    "make it 8° steeper / turn 6° clockwise" guidance toward the recommendation.
+  - *Skyline*: aim the top edge at the top of each obstacle and tap *Add point*.
+  - Magnetic declination comes from the World Magnetic Model (WMM2025), computed on the device.
 - **Export**: expected monthly production as CSV (the baseline for later performance tracking),
   and the full project as JSON.
 
@@ -33,6 +38,22 @@ npm test           # engine unit tests
 npm run build      # production build in dist/ (includes the service worker)
 npm run preview    # serve the production build
 ```
+
+### Android app (proof of concept)
+
+The `android/` folder is a [Capacitor 7](https://capacitorjs.com) project that bundles the built
+web app inside the APK. It uses native GPS (`@capacitor/geolocation`) and the phone's compass and
+accelerometer, and needs no network.
+
+Requirements: **JDK 21** and the **Android SDK** (API 35). Android Studio provides both.
+
+```bash
+npm run android:sync   # build the web app and copy it into android/
+npm run android:open   # open in Android Studio → Run on a device
+npm run android:apk    # or build android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Capacitor 7 is used because Capacitor 9's CLI requires Node 24.
 
 GPS (`navigator.geolocation`) needs a **secure context**: `https://` or `localhost`. To test on a
 phone over the LAN, serve over HTTPS, or wait for the native app (phase 2).
@@ -63,7 +84,8 @@ solar time, so no timezone database is needed offline.
 
 ```
 src/engine/        solar engine (shared with future mobile app / backend)
-src/data/          projects storage (localStorage), GPS, NASA POWER download
+src/data/          projects storage (localStorage), GPS (web + native), NASA POWER download
+android/           Capacitor Android project (generated; web assets copied in by `cap sync`)
 src/components/    UI panels and SVG charts
 docs/ROADMAP.md    phases 2 (mobile) and 3 (data acquisition & performance)
 ```

@@ -149,7 +149,7 @@ function SliderRow(props: { label: string; unit: string; min: number; max: numbe
 }
 
 /** Top view: which way the panel faces. */
-function CompassView({ orientation, optimum }: { orientation: Orientation; optimum: Orientation }) {
+export function CompassView({ orientation, optimum }: { orientation: Orientation; optimum: Orientation }) {
   const r = 70;
   const arrow = (az: number, len: number) => {
     const a = (az * Math.PI) / 180;
@@ -188,7 +188,7 @@ function CompassView({ orientation, optimum }: { orientation: Orientation; optim
 }
 
 /** Side view: how steep the panel is. */
-function SideView({ tilt, optimumTilt }: { tilt: number; optimumTilt: number }) {
+export function SideView({ tilt, optimumTilt }: { tilt: number; optimumTilt: number }) {
   const len = 110;
   const x0 = 40;
   const y0 = 150;

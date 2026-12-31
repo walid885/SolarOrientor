@@ -20,6 +20,7 @@ import { Heatmap } from './components/charts/Heatmap';
 import { MonthlyChart } from './components/charts/MonthlyChart';
 import { DailyChart } from './components/charts/DailyChart';
 import { SunPath } from './components/charts/SunPath';
+import { MeasurePanel } from './components/MeasurePanel';
 
 const OBJECTIVE_LABEL = { annual: 'whole year', winter: 'winter months', summer: 'summer months' } as const;
 
@@ -184,6 +185,13 @@ export default function App() {
             energy={userEnergy}
             optimumEnergy={optimumEnergy}
             onChange={setOrientation}
+          />
+          <MeasurePanel
+            location={project.location}
+            recommended={optimum}
+            horizon={project.horizon}
+            onUseOrientation={setOrientation}
+            onHorizon={(h) => update({ horizon: h })}
           />
           <Heatmap data={heat} optimum={optimum} user={project.orientation} onPick={setOrientation} />
           <div className="grid-2">

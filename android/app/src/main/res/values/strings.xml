@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SolarOrientor</string>
+    <string name="title_activity_main">SolarOrientor</string>
+    <string name="package_name">com.solarorientor.app</string>
+    <string name="custom_url_scheme">com.solarorientor.app</string>
+</resources>
