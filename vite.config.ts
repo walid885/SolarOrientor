@@ -1,12 +1,15 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import basicSsl from '@vitejs/plugin-basic-ssl';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // The whole app (engine included) is precached by the service worker, so after
 // the first visit it runs with no internet connection at all.
-export default defineConfig({
+// `--mode demo` serves over HTTPS (self-signed) so phones on the LAN get GPS and compass access.
+export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
+    ...(mode === 'demo' ? [basicSsl()] : []),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
@@ -24,4 +27,4 @@ export default defineConfig({
     }),
   ],
   test: { environment: 'node', include: ['src/**/*.test.ts'] },
-});
+}));

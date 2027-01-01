@@ -37,7 +37,11 @@ npm run dev        # development server
 npm test           # engine unit tests
 npm run build      # production build in dist/ (includes the service worker)
 npm run preview    # serve the production build
+npm run demo       # HTTPS on the local network: open the "Network" URL on a phone
 ```
+
+With `npm run demo`, the phone's browser warns about the self-signed certificate. Accept it
+(Advanced → Proceed); HTTPS is what lets the browser use GPS and the compass.
 
 ### Android app (proof of concept)
 
